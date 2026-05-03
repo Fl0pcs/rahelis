@@ -8,6 +8,7 @@ import Teenused from "./pages/Teenused.tsx";
 import Portfoolio from "./pages/Portfoolio.tsx";
 import Kontakt from "./pages/Kontakt.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import ScrollToTop from "./components/ScrollToTop.tsx";
 
 const queryClient = new QueryClient();
 
@@ -17,6 +18,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/teenused" element={<Teenused />} />
