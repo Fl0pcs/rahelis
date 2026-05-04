@@ -1,14 +1,13 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles, Globe, Palette, Mail as MailIcon, Printer, Star, Quote } from "lucide-react";
+import { ArrowRight, Sparkles, Globe, Palette, Mail as MailIcon, Star, Quote } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import hero from "@/assets/hero-luxe.jpg";
+import hero from "@/assets/uusbg.jpg";
 import logo from "@/assets/raheli-logo.png";
 
 const services = [
   { icon: Globe, title: "Veebilehed", desc: "Kiired, modernsed ja konverteerivad veebilehed teie brändile." },
   { icon: Palette, title: "Bränding & Logod", desc: "Eristuv visuaalne identiteet, mis jääb meelde aastakümneteks." },
   { icon: MailIcon, title: "Pulmakutsed", desc: "Käsitööna disainitud kutsed teie elu kõige tähtsamaks päevaks." },
-  { icon: Printer, title: "Trükk & Print", desc: "Kvaliteetne trükk kuldfooliumi ja premium paberitega." },
 ];
 
 const reasons = [

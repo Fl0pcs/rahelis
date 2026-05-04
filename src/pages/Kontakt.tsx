@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import { Mail, Phone, MapPin, Clock, Send, Instagram } from "lucide-react";
 import { z } from "zod";
 import { Layout } from "@/components/Layout";
@@ -18,7 +18,6 @@ const services = [
   "Logo / Bränding",
   "Pulmakutsed",
   "Sünnipäeva- või muu kutse",
-  "Trükk & printimine",
   "Hinnapäring (mitu teenust)",
   "Muu",
 ];
@@ -28,7 +27,7 @@ const Kontakt = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const result = schema.safeParse(form);
     if (!result.success) {
@@ -37,13 +36,39 @@ const Kontakt = () => {
       setErrors(errs);
       return;
     }
+
     setErrors({});
     setLoading(true);
-    setTimeout(() => {
-      toast.success("Aitäh! Vastame teile 24 tunni jooksul.");
-      setForm({ name: "", email: "", phone: "", service: "", message: "" });
+
+    try {
+      const response = await fetch("https://formspree.io/f/mzdoeqar", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          service: form.service,
+          message: form.message,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        toast.success("Aitäh! Vastame teile 24 tunni jooksul.");
+        setForm({ name: "", email: "", phone: "", service: "", message: "" });
+      } else {
+        toast.error(data.error || "Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      toast.error("Saatmine ebaõnnestus. Palun proovi uuesti.");
+    } finally {
       setLoading(false);
-    }, 800);
+    }
   };
 
   const update = (k: string, v: string) => setForm({ ...form, [k]: v });

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Globe, Palette, Heart, PartyPopper, Printer, Code2, ArrowRight, Check } from "lucide-react";
+import { Globe, Palette, Heart, PartyPopper, Code2, ArrowRight, Check } from "lucide-react";
 import { Layout } from "@/components/Layout";
 
 const services = [
@@ -32,12 +32,6 @@ const services = [
     title: "Sünnipäeva- & Peokutsed",
     desc: "Ristimised, sünnipäevad, juubelid, firmaüritused — iga sündmus väärib elegantselt disainitud kutset.",
     features: ["Sünnipäev & juubel", "Ristimine & sünnipäev", "Firmaüritused", "Eriüritused"],
-  },
-  {
-    icon: Printer,
-    title: "Trükk & Printimine",
-    desc: "Kvaliteetne trükk premium materjalidel — kuldfoolium, reljeef, eriline paber. Detailid loevad.",
-    features: ["Kuldfoolium & reljeef", "Erilised paberid", "Ümbrikud & lakkpitserid", "Komplekttellimused"],
   },
 ];
 
