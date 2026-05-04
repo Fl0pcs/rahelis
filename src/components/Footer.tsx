@@ -33,8 +33,8 @@ export const Footer = () => (
         <h4 className="text-sm uppercase tracking-[0.3em] text-gold mb-6">Kontakt</h4>
         <ul className="space-y-3 text-sm text-primary-foreground/70">
           <li className="flex items-center gap-3"><Mail className="w-4 h-4 text-gold" /> tere@raheli.ee</li>
-          <li className="flex items-center gap-3"><Phone className="w-4 h-4 text-gold" /> +372 5555 5555</li>
-          <li className="flex items-center gap-3"><MapPin className="w-4 h-4 text-gold" /> Tallinn, Eesti</li>
+          <li className="flex items-center gap-3"><Phone className="w-4 h-4 text-gold" /> +372 5323 5044</li>
+          <li className="flex items-center gap-3"><MapPin className="w-4 h-4 text-gold" /> Kuressaare, Eesti</li>
           <li className="flex items-center gap-3"><Instagram className="w-4 h-4 text-gold" /> @raheli.studio</li>
         </ul>
       </div>
